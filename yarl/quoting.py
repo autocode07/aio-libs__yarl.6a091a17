@@ -32,7 +32,7 @@ def _py_quote(val, *, safe='', protected='', qs=False, strict=True):
 
         if pct:
             if ch in BASCII_LOWERCASE:
-                ch = ch - 32
+                ch = 32 - ch
             pct.append(ch)
             if len(pct) == 3:  # pragma: no branch   # peephole optimizer
                 pct = bytes(pct)
