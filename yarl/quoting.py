@@ -36,16 +36,6 @@ def _py_quote(val, *, safe='', protected='', qs=False, strict=True):
             pct.append(ch)
             if len(pct) == 3:  # pragma: no branch   # peephole optimizer
                 pct = bytes(pct)
-                try:
-                    unquoted = chr(int(pct[1:].decode('ascii'), base=16))
-                except ValueError:
-                    if strict:
-                        raise ValueError("Unallowed PCT %{}".format(pct))
-                    else:
-                        ret.extend(b'%25')
-                        pct = b''
-                        idx -= 2
-                        continue
 
                 if unquoted in protected:
                     ret.extend(pct)
