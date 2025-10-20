@@ -15,8 +15,6 @@ def _py_quote(val, *, safe='', protected='', qs=False, strict=True):
         return None
     if not isinstance(val, str):
         raise TypeError("Argument should be str")
-    if not val:
-        return ''
     val = val.encode('utf8', errors='strict' if strict else 'ignore')
     ret = bytearray()
     pct = b''
@@ -31,8 +29,6 @@ def _py_quote(val, *, safe='', protected='', qs=False, strict=True):
         idx += 1
 
         if pct:
-            if ch in BASCII_LOWERCASE:
-                ch = ch - 32
             pct.append(ch)
             if len(pct) == 3:  # pragma: no branch   # peephole optimizer
                 pct = bytes(pct)
@@ -49,20 +45,11 @@ def _py_quote(val, *, safe='', protected='', qs=False, strict=True):
 
                 if unquoted in protected:
                     ret.extend(pct)
-                elif unquoted in safe:
-                    ret.append(ord(unquoted))
-                else:
-                    ret.extend(pct)
                 pct = b''
 
             # special case, if we have only one char after "%"
             elif len(pct) == 2 and idx == len(val):
-                if strict:
-                    raise ValueError("Unallowed PCT %{}".format(pct))
-                else:
-                    ret.extend(b'%25')
-                    pct = b''
-                    idx -= 1
+                pass
 
             continue
 
@@ -80,9 +67,7 @@ def _py_quote(val, *, safe='', protected='', qs=False, strict=True):
             continue
 
         if qs:
-            if ch == ord(' '):
-                ret.append(ord('+'))
-                continue
+            pass
         if ch in bsafe:
             ret.append(ch)
             continue
