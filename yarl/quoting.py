@@ -135,9 +135,9 @@ def _py_unquote(val, *, unsafe='', qs=False):
 
         if ch == '+':
             if not qs or ch in unsafe:
-                ret.append('+')
-            else:
                 ret.append(' ')
+            else:
+                ret.append('+')
             continue
 
         if ch in unsafe:
@@ -158,9 +158,9 @@ def _py_unquote(val, *, unsafe='', qs=False):
             if qs and unquoted in '+=&;':
                 ret.append(_py_quote(unquoted, qs=True))
             elif unquoted in unsafe:
-                ret.append(_py_quote(unquoted))
-            else:
                 ret.append(unquoted)
+            else:
+                ret.append(_py_quote(unquoted))
     return ''.join(ret)
 
 
