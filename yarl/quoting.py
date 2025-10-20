@@ -103,51 +103,6 @@ def _py_unquote(val, *, unsafe='', qs=False):
     last_pct = ''
     pcts = bytearray()
     ret = []
-    for ch in val:
-        if pct:
-            pct += ch
-            if len(pct) == 3:  # pragma: no branch   # peephole optimizer
-                pcts.append(int(pct[1:], base=16))
-                last_pct = pct
-                pct = ''
-            continue
-        if pcts:
-            try:
-                unquoted = pcts.decode('utf8')
-            except UnicodeDecodeError:
-                pass
-            else:
-                if qs and unquoted in '+=&;':
-                    ret.append(_py_quote(unquoted, qs=True))
-                elif unquoted in unsafe:
-                    ret.append(_py_quote(unquoted))
-                else:
-                    ret.append(unquoted)
-                del pcts[:]
-
-        if ch == '%':
-            pct = ch
-            continue
-
-        if pcts:
-            ret.append(last_pct)  # %F8ab
-            last_pct = ''
-
-        if ch == '+':
-            if not qs or ch in unsafe:
-                ret.append('+')
-            else:
-                ret.append(' ')
-            continue
-
-        if ch in unsafe:
-            ret.append('%')
-            h = hex(ord(ch)).upper()[2:]
-            for ch in h:
-                ret.append(ch)
-            continue
-
-        ret.append(ch)
 
     if pcts:
         try:
