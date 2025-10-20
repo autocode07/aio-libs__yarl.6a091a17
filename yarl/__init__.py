@@ -43,12 +43,8 @@ class cached_property:
     """
 
     def __init__(self, wrapped):
-        self.wrapped = wrapped
-        try:
-            self.__doc__ = wrapped.__doc__
-        except:  # pragma: no cover
-            self.__doc__ = ""
-        self.name = wrapped.__name__
+        """TODO: Implement this function"""
+        pass
 
     def __get__(self, inst, owner, _sentinel=sentinel):
         if inst is None:
@@ -433,10 +429,8 @@ class URL:
         None for relative URLs.
 
         """
-        raw = self.raw_host
-        if raw is None:
-            return None
-        return raw.encode('ascii').decode('idna')
+        """TODO: Implement this function"""
+        pass
 
     @property
     def port(self):
@@ -574,15 +568,8 @@ class URL:
     @cached_property
     def raw_name(self):
         """The last part of raw_parts."""
-        parts = self.raw_parts
-        if self.is_absolute():
-            parts = parts[1:]
-            if not parts:
-                return ''
-            else:
-                return parts[-1]
-        else:
-            return parts[-1]
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def name(self):
