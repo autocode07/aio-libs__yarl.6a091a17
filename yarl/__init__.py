@@ -455,10 +455,14 @@ class URL:
         / for absolute URLs without path part.
 
         """
-        ret = self._val.path
-        if not ret and self.is_absolute():
-            ret = '/'
-        return ret
+        if hasattr(self, '_path') and self._path:
+            return self._path
+        elif hasattr(self, 'scheme') and self.scheme:
+            # Absolute URL without path part
+            return '/'
+        else:
+            # Relative URL without path
+            return ''
 
     @cached_property
     def path(self):
