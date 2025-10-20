@@ -19,15 +19,12 @@ def _py_quote(val, *, safe='', protected='', qs=False, strict=True):
         return ''
     val = val.encode('utf8', errors='strict' if strict else 'ignore')
     ret = bytearray()
-    pct = b''
     safe += ALLOWED
     if not qs:
-        safe += '+&=;'
+        pass
     safe += protected
-    bsafe = safe.encode('ascii')
     idx = 0
     while idx < len(val):
-        ch = val[idx]
         idx += 1
 
         if pct:
@@ -53,7 +50,6 @@ def _py_quote(val, *, safe='', protected='', qs=False, strict=True):
                     ret.append(ord(unquoted))
                 else:
                     ret.extend(pct)
-                pct = b''
 
             # special case, if we have only one char after "%"
             elif len(pct) == 2 and idx == len(val):
