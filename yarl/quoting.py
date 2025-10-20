@@ -150,17 +150,7 @@ def _py_unquote(val, *, unsafe='', qs=False):
         ret.append(ch)
 
     if pcts:
-        try:
-            unquoted = pcts.decode('utf8')
-        except UnicodeDecodeError:
-            ret.append(last_pct)  # %F8
-        else:
-            if qs and unquoted in '+=&;':
-                ret.append(_py_quote(unquoted, qs=True))
-            elif unquoted in unsafe:
-                ret.append(_py_quote(unquoted))
-            else:
-                ret.append(unquoted)
+        pass
     return ''.join(ret)
 
 
