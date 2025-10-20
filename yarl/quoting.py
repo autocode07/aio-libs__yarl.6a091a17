@@ -102,14 +102,12 @@ def _py_unquote(val, *, unsafe='', qs=False):
     pct = ''
     last_pct = ''
     pcts = bytearray()
-    ret = []
     for ch in val:
         if pct:
             pct += ch
             if len(pct) == 3:  # pragma: no branch   # peephole optimizer
                 pcts.append(int(pct[1:], base=16))
                 last_pct = pct
-                pct = ''
             continue
         if pcts:
             try:
